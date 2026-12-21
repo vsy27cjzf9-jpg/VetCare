@@ -1,0 +1,84 @@
+@model VetCareApp.Models.Animal
+
+@{
+    ViewData["Title"] = "Dossier médical";
+}
+
+<span class="eyebrow">DOSSIER MÉDICAL</span>
+<h1>@Model.Nom</h1>
+
+<div class="content-card">
+
+    <dl class="row">
+
+        <dt class="col-sm-4">Espèce</dt>
+        <dd class="col-sm-8">@Model.Espece</dd>
+
+        <dt class="col-sm-4">Race</dt>
+        <dd class="col-sm-8">@Model.Race</dd>
+
+        <dt class="col-sm-4">Âge</dt>
+        <dd class="col-sm-8">@Model.Age</dd>
+
+        <dt class="col-sm-4">Date de naissance</dt>
+        <dd class="col-sm-8">@Model.DateNaissance.ToString("dd/MM/yyyy")</dd>
+
+        <dt class="col-sm-4">Poids</dt>
+        <dd class="col-sm-8">@Model.Poids kg</dd>
+
+        <dt class="col-sm-4">Numéro de puce</dt>
+        <dd class="col-sm-8">@(Model.NumeroPuce ?? "Non renseigné")</dd>
+
+        <dt class="col-sm-4">Propriétaire</dt>
+        <dd class="col-sm-8">@Model.Proprietaire?.NomComplet</dd>
+
+    </dl>
+
+</div>
+
+<div class="content-card mt-4">
+
+    <h3>Historique médical</h3>
+
+    <div class="table-responsive">
+        <table class="table align-middle">
+
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Vétérinaire</th>
+                    <th>Motif</th>
+                    <th>Diagnostic</th>
+                    <th>Traitement</th>
+                    <th>Statut</th>
+                    <th>Coût</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var item in Model.Consultations)
+                {
+                    <tr>
+                        <td>@item.DateHeure.ToString("dd/MM/yyyy")</td>
+                        <td>@item.Veterinaire?.NomComplet</td>
+                        <td>@item.Motif</td>
+                        <td>@item.Diagnostic</td>
+                        <td>@item.Traitement</td>
+                        <td>
+                            <span class="status @item.Statut.ToString().ToLower()">
+                                @item.Statut
+                            </span>
+                        </td>
+                        <td>@item.CoutTotal DH</td>
+                    </tr>
+                }
+            </tbody>
+
+        </table>
+    </div>
+
+    <a asp-action="Index" class="btn btn-outline-secondary">
+        Retour
+    </a>
+
+</div>

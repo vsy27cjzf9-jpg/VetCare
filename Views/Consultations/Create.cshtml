@@ -1,0 +1,71 @@
+@model VetCareApp.Models.Consultation
+
+@{
+    ViewData["Title"] = "Planifier une consultation";
+}
+
+<h1>Planifier une consultation</h1>
+<p class="text-muted">Enregistrer un nouveau rendez-vous médical.</p>
+
+<div class="content-card form-card">
+
+    <form asp-action="Create" method="post">
+
+        <div asp-validation-summary="All"
+             class="text-danger"></div>
+
+        <div class="mb-3">
+            <label class="form-label">Animal</label>
+            <select asp-for="AnimalId"
+                    asp-items="ViewBag.AnimalId"
+                    class="form-select">
+                <option value="">Sélectionner un animal</option>
+            </select>
+            <span asp-validation-for="AnimalId"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Vétérinaire</label>
+            <select asp-for="VeterinaireId"
+                    asp-items="ViewBag.VeterinaireId"
+                    class="form-select">
+                <option value="">Sélectionner un vétérinaire</option>
+            </select>
+            <span asp-validation-for="VeterinaireId"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Date et heure</label>
+            <input asp-for="DateHeure"
+                   type="datetime-local"
+                   class="form-control" />
+            <span asp-validation-for="DateHeure"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Motif" class="form-label"></label>
+            <textarea asp-for="Motif"
+                      class="form-control"
+                      rows="4"></textarea>
+            <span asp-validation-for="Motif"
+                  class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Planifier
+        </button>
+
+        <a asp-action="Index" class="btn btn-outline-secondary">
+            Retour
+        </a>
+
+    </form>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

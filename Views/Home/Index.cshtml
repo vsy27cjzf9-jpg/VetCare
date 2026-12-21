@@ -1,0 +1,114 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome</h1>
+    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+</div>
+@model IEnumerable<VetCareApp.Models.Consultation>
+@using VetCareApp.Models
+
+@{
+    ViewData["Title"] = "Tableau de bord";
+}
+
+<div class="page-heading">
+    <div>
+        <span class="eyebrow">VUE D'ENSEMBLE</span>
+        <h1>Tableau de bord</h1>
+        <p>Bienvenue dans votre espace de gestion vétérinaire.</p>
+    </div>
+
+    <a asp-controller="Consultations"
+       asp-action="Create"
+       class="btn btn-primary">
+        + Nouvelle consultation
+    </a>
+</div>
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <i class="bi bi-people stat-icon"></i>
+        <span>Propriétaires</span>
+        <h2>@ViewBag.TotalProprietaires</h2>
+    </div>
+
+    <div class="stat-card">
+        <i class="bi bi-heart stat-icon"></i>
+        <span>Animaux enregistrés</span>
+        <h2>@ViewBag.TotalAnimaux</h2>
+    </div>
+
+    <div class="stat-card">
+        <i class="bi bi-person-badge stat-icon"></i>
+        <span>Vétérinaires</span>
+        <h2>@ViewBag.TotalVeterinaires</h2>
+    </div>
+
+    <div class="stat-card">
+        <i class="bi bi-wallet2 stat-icon"></i>
+        <span>Chiffre d'affaires du mois</span>
+        <h2>@ViewBag.ChiffreAffaires DH</h2>
+    </div>
+
+</div>
+
+<div class="content-card">
+
+    <div class="page-heading">
+        <div>
+            <h3>Consultations du jour</h3>
+            <p>@DateTime.Today.ToString("dd/MM/yyyy")</p>
+        </div>
+
+        <a asp-controller="Consultations"
+           asp-action="Index"
+           class="btn btn-outline-primary">
+            Voir tout
+        </a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Heure</th>
+                    <th>Animal</th>
+                    <th>Propriétaire</th>
+                    <th>Vétérinaire</th>
+                    <th>Motif</th>
+                    <th>Statut</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.DateHeure.ToString("HH:mm")</td>
+                        <td>@item.Animal?.Nom</td>
+                        <td>@item.Animal?.Proprietaire?.NomComplet</td>
+                        <td>@item.Veterinaire?.NomComplet</td>
+                        <td>@item.Motif</td>
+                        <td>
+                            <span class="status @item.Statut.ToString().ToLower()">
+                                @item.Statut
+                            </span>
+                        </td>
+                    </tr>
+                }
+
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="6" class="text-center text-muted">
+                            Aucune consultation aujourd'hui.
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

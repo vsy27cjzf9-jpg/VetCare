@@ -1,0 +1,47 @@
+@model VetCareApp.Models.Consultation
+
+@{
+    ViewData["Title"] = "Détails de la consultation";
+}
+
+<h1>Détails de la consultation</h1>
+
+<div class="content-card">
+
+    <span class="status @Model.Statut.ToString().ToLower()">
+        @Model.Statut
+    </span>
+
+    <dl class="row mt-4">
+
+        <dt class="col-sm-4">Animal</dt>
+        <dd class="col-sm-8">@Model.Animal?.Nom</dd>
+
+        <dt class="col-sm-4">Propriétaire</dt>
+        <dd class="col-sm-8">@Model.Animal?.Proprietaire?.NomComplet</dd>
+
+        <dt class="col-sm-4">Vétérinaire</dt>
+        <dd class="col-sm-8">@Model.Veterinaire?.NomComplet</dd>
+
+        <dt class="col-sm-4">Date et heure</dt>
+        <dd class="col-sm-8">@Model.DateHeure.ToString("dd/MM/yyyy HH:mm")</dd>
+
+        <dt class="col-sm-4">Motif</dt>
+        <dd class="col-sm-8">@Model.Motif</dd>
+
+        <dt class="col-sm-4">Diagnostic</dt>
+        <dd class="col-sm-8">@(Model.Diagnostic ?? "Non renseigné")</dd>
+
+        <dt class="col-sm-4">Traitement</dt>
+        <dd class="col-sm-8">@(Model.Traitement ?? "Non renseigné")</dd>
+
+        <dt class="col-sm-4">Coût total</dt>
+        <dd class="col-sm-8">@Model.CoutTotal.ToString("N2") DH</dd>
+
+    </dl>
+
+    <a asp-action="Index" class="btn btn-outline-secondary">
+        Retour
+    </a>
+
+</div>

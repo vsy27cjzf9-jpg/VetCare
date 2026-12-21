@@ -1,0 +1,95 @@
+@model IEnumerable<VetCareApp.Models.Consultation>
+@using VetCareApp.Models
+
+@{
+    ViewData["Title"] = "Consultations";
+}
+
+<div class="page-heading">
+    <div>
+        <span class="eyebrow">GESTION MÉDICALE</span>
+        <h1>Consultations</h1>
+        <p>Planification et suivi des consultations.</p>
+    </div>
+
+    <a asp-action="Create" class="btn btn-primary">
+        + Planifier une consultation
+    </a>
+</div>
+
+<div class="content-card table-responsive">
+
+    <table class="table align-middle">
+
+        <thead>
+            <tr>
+                <th>Date et heure</th>
+                <th>Animal</th>
+                <th>Vétérinaire</th>
+                <th>Motif</th>
+                <th>Statut</th>
+                <th>Coût</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.DateHeure.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>@item.Animal?.Nom</td>
+                    <td>@item.Veterinaire?.NomComplet</td>
+                    <td>@item.Motif</td>
+
+                    <td>
+                        <span class="status @item.Statut.ToString().ToLower()">
+                            @item.Statut
+                        </span>
+                    </td>
+
+                    <td>@item.CoutTotal.ToString("N2") DH</td>
+
+                    <td>
+                        <div class="d-flex gap-2 flex-wrap">
+
+                            <a asp-action="Details"
+                               asp-route-id="@item.Id"
+                               class="btn btn-sm btn-outline-primary">
+                                Détails
+                            </a>
+
+                            @if (item.Statut == StatutConsultation.Planifiee)
+                            {
+                                <a asp-action="Cloturer"
+                                   asp-route-id="@item.Id"
+                                   class="btn btn-sm btn-success">
+                                    Clôturer
+                                </a>
+
+                                <form asp-action="Annuler"
+                                      asp-route-id="@item.Id"
+                                      method="post"
+                                      onsubmit="return confirm('Annuler cette consultation ?');">
+
+                                    <button class="btn btn-sm btn-danger">
+                                        Annuler
+                                    </button>
+                                </form>
+                            }
+                            else
+                            {
+                                <span class="text-muted">
+                                    <i class="bi bi-lock"></i>
+                                </span>
+                            }
+
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+
+    </table>
+
+</div>

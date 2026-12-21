@@ -1,0 +1,75 @@
+@model VetCareApp.Models.Veterinaire
+
+@{
+    ViewData["Title"] = "Profil vétérinaire";
+}
+
+<h1>Dr. @Model.NomComplet</h1>
+
+<div class="content-card">
+
+    <dl class="row">
+
+        <dt class="col-sm-4">Matricule</dt>
+        <dd class="col-sm-8">@Model.Matricule</dd>
+
+        <dt class="col-sm-4">Spécialité</dt>
+        <dd class="col-sm-8">@Model.Specialite</dd>
+
+        <dt class="col-sm-4">Téléphone</dt>
+        <dd class="col-sm-8">@Model.Telephone</dd>
+
+        <dt class="col-sm-4">Email</dt>
+        <dd class="col-sm-8">@Model.Email</dd>
+
+    </dl>
+
+</div>
+
+<div class="content-card mt-4">
+
+    <h3>Agenda des prochaines consultations</h3>
+
+    <table class="table align-middle">
+
+        <thead>
+            <tr>
+                <th>Date et heure</th>
+                <th>Animal</th>
+                <th>Motif</th>
+                <th>Statut</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model.Consultations)
+            {
+                <tr>
+                    <td>@item.DateHeure.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>@item.Animal?.Nom</td>
+                    <td>@item.Motif</td>
+                    <td>
+                        <span class="status @item.Statut.ToString().ToLower()">
+                            @item.Statut
+                        </span>
+                    </td>
+                </tr>
+            }
+
+            @if (!Model.Consultations.Any())
+            {
+                <tr>
+                    <td colspan="4" class="text-muted text-center">
+                        Aucune consultation à venir.
+                    </td>
+                </tr>
+            }
+        </tbody>
+
+    </table>
+
+    <a asp-action="Index" class="btn btn-outline-secondary">
+        Retour
+    </a>
+
+</div>

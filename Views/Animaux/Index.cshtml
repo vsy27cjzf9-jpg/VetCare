@@ -1,0 +1,99 @@
+@model IEnumerable<VetCareApp.Models.Animal>
+
+@{
+    ViewData["Title"] = "Animaux";
+}
+
+<div class="page-heading">
+    <div>
+        <span class="eyebrow">PATIENTS</span>
+        <h1>Animaux</h1>
+        <p>Gestion des animaux et des dossiers médicaux.</p>
+    </div>
+
+    <a asp-action="Create" class="btn btn-primary">
+        + Ajouter un animal
+    </a>
+</div>
+
+<div class="content-card">
+
+    <form method="get" class="row g-3 mb-4">
+
+        <div class="col-md-5">
+            <input type="text"
+                   name="recherche"
+                   value="@ViewBag.Recherche"
+                   placeholder="Nom ou numéro de puce..."
+                   class="form-control" />
+        </div>
+
+        <div class="col-md-4">
+            <select name="espece"
+                    asp-items="ViewBag.Especes"
+                    class="form-select">
+                <option value="">Toutes les espèces</option>
+            </select>
+        </div>
+
+        <div class="col-md-3">
+            <button class="btn btn-primary">Rechercher</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">
+                Reset
+            </a>
+        </div>
+
+    </form>
+
+    <div class="table-responsive">
+        <table class="table align-middle">
+
+            <thead>
+                <tr>
+                    <th>Nom</th>
+                    <th>Espèce</th>
+                    <th>Race</th>
+                    <th>Âge</th>
+                    <th>Poids</th>
+                    <th>Propriétaire</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var animal in Model)
+                {
+                    <tr>
+                        <td><strong>@animal.Nom</strong></td>
+                        <td>@animal.Espece</td>
+                        <td>@animal.Race</td>
+                        <td>@animal.Age</td>
+                        <td>@animal.Poids kg</td>
+                        <td>@animal.Proprietaire?.NomComplet</td>
+
+                        <td>
+                            <a asp-action="Details"
+                               asp-route-id="@animal.Id"
+                               class="btn btn-sm btn-outline-primary">
+                                Dossier
+                            </a>
+
+                            <a asp-action="Edit"
+                               asp-route-id="@animal.Id"
+                               class="btn btn-sm btn-outline-secondary">
+                                Modifier
+                            </a>
+
+                            <a asp-action="Delete"
+                               asp-route-id="@animal.Id"
+                               class="btn btn-sm btn-outline-danger">
+                                Supprimer
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+
+        </table>
+    </div>
+</div>

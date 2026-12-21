@@ -1,0 +1,71 @@
+@model VetCareApp.Models.Consultation
+
+@{
+    ViewData["Title"] = "Clôturer la consultation";
+}
+
+<h1>Clôturer la consultation</h1>
+
+<div class="content-card form-card">
+
+    <div class="alert alert-info">
+        <strong>Animal :</strong> @Model.Animal?.Nom
+        <br />
+        <strong>Vétérinaire :</strong> @Model.Veterinaire?.NomComplet
+        <br />
+        <strong>Motif :</strong> @Model.Motif
+    </div>
+
+    <form asp-action="Cloturer" method="post">
+
+        <input type="hidden" asp-for="Id" />
+
+        <div asp-validation-summary="All"
+             class="text-danger"></div>
+
+        <div class="mb-3">
+            <label asp-for="Diagnostic" class="form-label"></label>
+            <textarea asp-for="Diagnostic"
+                      class="form-control"
+                      rows="4"
+                      required></textarea>
+            <span asp-validation-for="Diagnostic"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Traitement" class="form-label"></label>
+            <textarea asp-for="Traitement"
+                      class="form-control"
+                      rows="4"
+                      required></textarea>
+            <span asp-validation-for="Traitement"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Coût total (DH)</label>
+            <input asp-for="CoutTotal"
+                   type="number"
+                   min="0"
+                   step="0.01"
+                   class="form-control"
+                   required />
+            <span asp-validation-for="CoutTotal"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="alert alert-warning">
+            Après clôture, cette consultation ne pourra plus être modifiée.
+        </div>
+
+        <button type="submit" class="btn btn-success">
+            Confirmer la clôture
+        </button>
+
+        <a asp-action="Index" class="btn btn-outline-secondary">
+            Retour
+        </a>
+
+    </form>
+</div>

@@ -1,0 +1,75 @@
+@model VetCareApp.Models.Proprietaire
+
+@{
+    ViewData["Title"] = "Détails du propriétaire";
+}
+
+<h1>@Model.NomComplet</h1>
+
+<div class="content-card">
+
+    <h3>Informations personnelles</h3>
+
+    <dl class="row mt-3">
+
+        <dt class="col-sm-4">Téléphone</dt>
+        <dd class="col-sm-8">@Model.Telephone</dd>
+
+        <dt class="col-sm-4">Email</dt>
+        <dd class="col-sm-8">@Model.Email</dd>
+
+        <dt class="col-sm-4">Adresse</dt>
+        <dd class="col-sm-8">@Model.Adresse</dd>
+
+        <dt class="col-sm-4">Date d'inscription</dt>
+        <dd class="col-sm-8">@Model.DateInscription.ToString("dd/MM/yyyy")</dd>
+
+    </dl>
+
+    <h4>Total réglé : @ViewBag.TotalRegle DH</h4>
+
+</div>
+
+<div class="content-card mt-4">
+
+    <h3>Animaux du propriétaire</h3>
+
+    <table class="table">
+
+        <thead>
+            <tr>
+                <th>Nom</th>
+                <th>Espèce</th>
+                <th>Race</th>
+                <th>Âge</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var animal in Model.Animaux)
+            {
+                <tr>
+                    <td>@animal.Nom</td>
+                    <td>@animal.Espece</td>
+                    <td>@animal.Race</td>
+                    <td>@animal.Age</td>
+                    <td>
+                        <a asp-controller="Animaux"
+                           asp-action="Details"
+                           asp-route-id="@animal.Id"
+                           class="btn btn-sm btn-outline-primary">
+                            Dossier médical
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+
+    </table>
+
+    <a asp-action="Index" class="btn btn-outline-secondary">
+        Retour
+    </a>
+
+</div>
